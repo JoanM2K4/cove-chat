@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Dependencias de PHP declaradas en composer.json (solo de desarrollo:
+  # PHP_CodeSniffer, WordPress Coding Standards y PHPStan con sus stubs).
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "composer"
