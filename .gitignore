@@ -2,3 +2,8 @@
 /vendor/
 /node_modules/
 /reporte-phpcs.xml
+
+# Secretos: las credenciales viven en el entorno, nunca en el repositorio
+.env
+.env.*
+!.env.example
