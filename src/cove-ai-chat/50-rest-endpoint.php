@@ -53,7 +53,7 @@ function cove_ai_rate_limit_ok() {
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 	$ip = '' !== $ip ? $ip : 'desconocida';
 
-	$clave = 'cove_ai_rl_' . md5( $ip );
+	$clave = 'cove_ai_rl_' . hash( 'sha256', $ip );
 	$usos  = (int) get_transient( $clave );
 
 	if ( $usos >= COVE_AI_RATE_LIMIT ) {

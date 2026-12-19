@@ -46,7 +46,7 @@ function cove_ai_session_id( $raw ) {
  * Clave del transient para una sesión.
  */
 function cove_ai_state_key( $session_id ) {
-	return 'cove_ai_st_' . md5( $session_id );
+	return 'cove_ai_st_' . hash( 'sha256', $session_id );
 }
 
 /**
